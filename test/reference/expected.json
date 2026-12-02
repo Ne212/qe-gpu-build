@@ -1,0 +1,107 @@
+{
+ "tolerances": {
+  "energy_Ry": 1e-06,
+  "force_Ry_bohr": 0.0001,
+  "stress_kbar": 0.5
+ },
+ "results": {
+  "au3hg_distorted": {
+   "cpu": {
+    "job_done": true,
+    "gpu_active": false,
+    "energy_Ry": -931.77551214,
+    "fermi_eV": 18.8628,
+    "scf_iterations": 10,
+    "forces_Ry_bohr": [
+     [
+      -0.01160383,
+      -0.00678708,
+      -0.00388178
+     ],
+     [
+      -0.00229523,
+      0.00403013,
+      0.00231108
+     ],
+     [
+      0.0069331,
+      -0.00134745,
+      0.00234246
+     ],
+     [
+      0.00696596,
+      0.00410441,
+      -0.00077176
+     ]
+    ],
+    "pressure_kbar": 72.09,
+    "wall": "6m52.75s"
+   },
+   "gpu": {
+    "job_done": true,
+    "gpu_active": true,
+    "energy_Ry": -931.77551214,
+    "fermi_eV": 18.8628,
+    "scf_iterations": 10,
+    "forces_Ry_bohr": [
+     [
+      -0.01160375,
+      -0.00678707,
+      -0.00388177
+     ],
+     [
+      -0.00229532,
+      0.00403012,
+      0.00231104
+     ],
+     [
+      0.00693305,
+      -0.00134745,
+      0.00234249
+     ],
+     [
+      0.00696603,
+      0.00410441,
+      -0.00077176
+     ]
+    ],
+    "pressure_kbar": 72.1,
+    "wall": "13m33.96s"
+   }
+  },
+  "au_bulk": {
+   "cpu": {
+    "job_done": true,
+    "gpu_active": false,
+    "energy_Ry": -274.67335359,
+    "fermi_eV": 19.2713,
+    "scf_iterations": 6,
+    "forces_Ry_bohr": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "pressure_kbar": -0.73,
+    "wall": "27.79s"
+   },
+   "gpu": {
+    "job_done": true,
+    "gpu_active": true,
+    "energy_Ry": -274.67335359,
+    "fermi_eV": 19.2713,
+    "scf_iterations": 6,
+    "forces_Ry_bohr": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "pressure_kbar": -0.73,
+    "wall": "16.52s"
+   }
+  }
+ }
+}

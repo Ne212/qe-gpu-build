@@ -1,0 +1,40 @@
+! Synthetic 4-atom cubic cell (L1_2-like Au3Hg) with Hg displaced from its lattice site.
+! Not a physical structure: it exists only to compare CPU and GPU energies AND forces with
+! both pseudopotentials used in the 411 project (Au: SG15 ONCV norm-conserving, Hg: GBRV ultrasoft).
+! Settings follow the 411 project (Ne212/411, work/dft/qe_common.py).
+&CONTROL
+   calculation   = 'scf'
+   prefix        = 'au3hg'
+   tprnfor       = .true.
+   tstress       = .true.
+   etot_conv_thr = 1.0d-5
+   disk_io       = 'low'
+/
+&SYSTEM
+   ibrav       = 1
+   A           = 4.15
+   nat         = 4
+   ntyp        = 2
+   ecutwfc     = 65.0
+   ecutrho     = 390.0
+   occupations = 'smearing'
+   smearing    = 'mv'
+   degauss     = 0.01
+   nspin       = 1
+/
+&ELECTRONS
+   conv_thr         = 1.0d-8
+   mixing_mode      = 'local-TF'
+   mixing_beta      = 0.3
+   electron_maxstep = 200
+/
+ATOMIC_SPECIES
+Au 196.966569 Au_ONCV_PBE-1.0.oncvpsp.upf
+Hg 200.592    Hg.us.z_12.uspp.gbrv.v1.upf
+ATOMIC_POSITIONS crystal
+Hg 0.012 0.007 0.004
+Au 0.0   0.5   0.5
+Au 0.5   0.0   0.5
+Au 0.5   0.5   0.0
+K_POINTS automatic
+8 8 8 0 0 0
