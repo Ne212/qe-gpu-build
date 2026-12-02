@@ -45,7 +45,9 @@ are marked **unverified**.
 
 [`build_qe_gpu.sh`](build_qe_gpu.sh) holds the commands that produced the build. On the reference machine they
 were run as three separate scripts (build tools, NVHPC + QE, launchers); the file joins them and replaces
-personal paths with variables. **Unverified:** the joined script has not been run end to end as one file.
+personal paths with variables. The commands themselves produced the working build. The build log on the
+reference machine shows all 4217 Ninja steps and `ninja install` finishing without errors. What has not been
+run as one file is only the joining: the download step, the variable names and the `env.sh` name.
 
 ```bash
 export WORK=$HOME/qe-gpu-work            # downloads, sources, build trees
