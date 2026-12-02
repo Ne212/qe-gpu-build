@@ -28,7 +28,6 @@ def parse(path):
     forces = [[float(x) for x in m] for m in re.findall(
         r"atom\s+\d+ type\s+\d+\s+force =\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)", txt)]
     p = re.findall(r"total\s+stress\s+\(Ry/bohr\*\*3\)\s+\(kbar\)\s+P=\s*(-?\d+\.\d+)", txt)
-    wall = re.findall(r"PWSCF\s+:.*CPU\s+(.*)WALL", txt)
     gpu = "GPU acceleration is ACTIVE" in txt
     nat = int(re.search(r"number of atoms/cell\s+=\s+(\d+)", txt).group(1)) if "atoms/cell" in txt else 0
     return {
@@ -39,7 +38,6 @@ def parse(path):
         "scf_iterations": int(it[-1]) if it else None,
         "forces_Ry_bohr": forces[:nat],
         "pressure_kbar": float(p[-1]) if p else None,
-        "wall": wall[-1].strip() if wall else None,
     }
 
 
@@ -62,7 +60,7 @@ def main():
             fmax = max((abs(x) for f in r["forces_Ry_bohr"] for x in f), default=0.0)
             print(f"  {tag}: E = {r['energy_Ry']} Ry  Ef = {r['fermi_eV']} eV  "
                   f"scf iter = {r['scf_iterations']}  max|F| = {fmax:.6f} Ry/bohr  "
-                  f"P = {r['pressure_kbar']} kbar  GPU active = {r['gpu_active']}  wall = {r['wall']}")
+                  f"P = {r['pressure_kbar']} kbar  GPU active = {r['gpu_active']}")
             ok &= r["job_done"] and r["energy_Ry"] is not None
         if rg and rc["energy_Ry"] is not None and rg["energy_Ry"] is not None:
             dE = abs(rc["energy_Ry"] - rg["energy_Ry"])

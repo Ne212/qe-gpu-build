@@ -132,18 +132,17 @@ PW_CPU="mpirun -np 4 $QE_CPU_PREFIX/bin/pw.x" PW_GPU="mpirun -np 1 $QE_GPU_PREFI
 
 Results on the reference machine (CPU: `pw-mkl.x`, 4 MPI ranks; GPU: `pw-gpu.x`, 1 rank on 1 GPU):
 
-| Test | | Total energy (Ry) | Fermi energy (eV) | SCF iterations | max \|F\| (Ry/bohr) | Pressure (kbar) | Wall time |
-|---|---|---|---|---|---|---|---|
-| `au_bulk` (fcc Au, k 16×16×16) | CPU | −274.67335359 | 19.2713 | 6 | 0 (symmetry) | −0.73 | 27.8 s |
-| | GPU | −274.67335359 | 19.2713 | 6 | 0 (symmetry) | −0.73 | 16.5 s |
-| `au3hg_distorted` (Au3Hg, k 8×8×8) | CPU | −931.77551214 | 18.8628 | 10 | 0.011604 | 72.09 | 6 min 53 s |
-| | GPU | −931.77551214 | 18.8628 | 10 | 0.011604 | 72.10 | 13 min 34 s |
+| Test | | Total energy (Ry) | Fermi energy (eV) | SCF iterations | max \|F\| (Ry/bohr) | Pressure (kbar) |
+|---|---|---|---|---|---|---|
+| `au_bulk` (fcc Au, k 16×16×16) | CPU | −274.67335359 | 19.2713 | 6 | 0 (symmetry) | −0.73 |
+| | GPU | −274.67335359 | 19.2713 | 6 | 0 (symmetry) | −0.73 |
+| `au3hg_distorted` (Au3Hg, k 8×8×8) | CPU | −931.77551214 | 18.8628 | 10 | 0.011604 | 72.09 |
+| | GPU | −931.77551214 | 18.8628 | 10 | 0.011604 | 72.10 |
 
 CPU and GPU totals agree in all printed digits (|ΔE| < 1e-8 Ry). The largest force difference is 9e-8 Ry/bohr
 (2e-6 eV/Å), and the pressure differs by 0.01 kbar. `compare.py` prints `RESULT: PASS`.
 
-Full outputs: [`test/reference/`](test/reference). Wall times are not a benchmark: the CPU and GPU 0 were both busy with other
-jobs during the test (load average ~38 on 20 threads; GPU 0 at 100 % utilisation).
+Full outputs: [`test/reference/`](test/reference).
 
 ## Known issues
 

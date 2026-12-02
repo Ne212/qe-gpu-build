@@ -34,8 +34,7 @@
       -0.00077176
      ]
     ],
-    "pressure_kbar": 72.09,
-    "wall": "6m52.75s"
+    "pressure_kbar": 72.09
    },
    "gpu": {
     "job_done": true,
@@ -65,8 +64,7 @@
       -0.00077176
      ]
     ],
-    "pressure_kbar": 72.1,
-    "wall": "13m33.96s"
+    "pressure_kbar": 72.1
    }
   },
   "au_bulk": {
@@ -83,8 +81,7 @@
       0.0
      ]
     ],
-    "pressure_kbar": -0.73,
-    "wall": "27.79s"
+    "pressure_kbar": -0.73
    },
    "gpu": {
     "job_done": true,
@@ -99,8 +96,7 @@
       0.0
      ]
     ],
-    "pressure_kbar": -0.73,
-    "wall": "16.52s"
+    "pressure_kbar": -0.73
    }
   }
  }
